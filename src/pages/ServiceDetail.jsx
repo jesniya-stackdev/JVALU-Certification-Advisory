@@ -7,7 +7,7 @@ import FaqItem from '../components/FaqItem'
 import Seo from '../components/Seo'
 import { AdnocHero, AdnocJourney } from '../components/AdnocSections'
 import CaseStudiesHero from '../components/CaseStudiesHero'
-import { IcvHero, IcvDrivers, IcvJourney } from '../components/IcvSections'
+import { IcvHero, IcvRegister, IcvDrivers, IcvJourney } from '../components/IcvSections'
 import { IsoHero, IsoStandards } from '../components/IsoSections'
 import { AssetHero, AssetTypes, AssetPurposes } from '../components/AssetSections'
 import { ClassificationHero, ClassificationLifecycle, ClassificationIncluded } from '../components/ClassificationSections'
@@ -69,6 +69,7 @@ export default function ServiceDetail() {
         <div className="h-px bg-paper/10" />
       </section>
       )}
+      {isIcv && <IcvRegister />}
       {!isAdnoc && service.highlights && <HighlightsStrip items={service.highlights} />}
 
       {/* OVERVIEW + WHO FOR */}

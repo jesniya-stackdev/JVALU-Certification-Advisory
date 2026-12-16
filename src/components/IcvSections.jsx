@@ -13,6 +13,77 @@ const facts = [
   { label: 'Required for', value: 'ADNOC, government and semi-government tenders' },
 ]
 
+const ICV_REGISTER_URL = 'https://tracking.jvalu.ae/portal/new'
+const ICV_LOGIN_URL = 'https://tracking.jvalu.ae/portal'
+
+const registerSteps = [
+  { title: 'Register your company', detail: 'Enter your details and the code we email you' },
+  { title: 'Get your Portal ID', detail: 'Shown to you as soon as you register' },
+  { title: 'Upload your documents', detail: 'Send them online and follow your file' },
+]
+
+// Highlighted call to register, shown directly under the ICV hero.
+export function IcvRegister() {
+  return (
+    <section id="register" className="scroll-mt-28 bg-[#F8F0DD] border-t-4 border-bronze-500 border-b border-b-bronze-500/30">
+      <div className="max-w-7xl mx-auto px-5 md:px-8 py-10 md:py-12">
+        <Reveal>
+          <div className="bg-white border border-bronze-500/60 shadow-[0_24px_48px_-28px_rgba(16,38,34,0.45)] grid lg:grid-cols-12">
+            <div className="lg:col-span-8 p-7 md:p-10">
+              <p className="inline-flex items-center gap-2.5 px-3 py-1.5 bg-teal-700 text-paper font-mono text-[11px] tracking-[0.16em] uppercase">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-bronze-400 opacity-75 animate-ping motion-reduce:hidden" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-bronze-400" />
+                </span>
+                Online registration open
+              </p>
+              <h2 className="mt-5 font-display font-extrabold text-2xl md:text-[2.1rem] leading-tight text-teal-700">
+                Register for your ICV Certification
+              </h2>
+              <p className="mt-3 text-ink/70 leading-relaxed max-w-2xl">
+                New to JVALU? Register your company once and start your ICV file online.
+              </p>
+
+              <ol className="mt-7 grid sm:grid-cols-3 gap-5">
+                {registerSteps.map((step, i) => (
+                  <li key={step.title} className="flex sm:flex-col gap-3">
+                    <span className="shrink-0 w-9 h-9 rounded-full bg-[#F8F0DD] border border-bronze-500/50 text-bronze-600 font-display font-bold text-sm flex items-center justify-center">
+                      {i + 1}
+                    </span>
+                    <span>
+                      <span className="block font-display font-bold text-[15px] text-teal-700">{step.title}</span>
+                      <span className="block text-sm text-ink/60 leading-relaxed mt-0.5">{step.detail}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="lg:col-span-4 bg-teal-700 text-paper p-7 md:p-10 flex flex-col justify-center items-center text-center">
+              <p className="font-display font-bold text-lg">Start your application today</p>
+              <a
+                href={ICV_REGISTER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group btn-press mt-5 w-full max-w-xs inline-flex items-center justify-center gap-3 h-14 px-6 bg-bronze-500 text-teal-800 font-display font-extrabold text-sm uppercase tracking-[0.06em] shadow-[inset_0_-3px_0_#96763A] transition-colors hover:bg-bronze-400"
+              >
+                Register for ICV
+                <ArrowRight size={18} strokeWidth={2.5} className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
+              </a>
+              <p className="mt-5 text-sm text-paper/70">
+                Already registered?{' '}
+                <a href={ICV_LOGIN_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-bronze-400 underline underline-offset-4 hover:text-paper">
+                  Log in to track your file
+                </a>
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
 export function IcvHero({ service }) {
   const drivers = service.drivers?.items || []
 
@@ -47,12 +118,20 @@ export function IcvHero({ service }) {
             </h1>
             <p className="text-paper/80 text-lg md:text-xl leading-relaxed max-w-xl">{service.heroText || service.summary}</p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
-              <Link
-                to="/contact"
+              <a
+                href={ICV_REGISTER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group btn-press inline-flex items-center justify-center gap-3 h-[52px] px-6 bg-bronze-500 text-teal-700 font-display font-bold text-[13px] uppercase tracking-[0.06em] shadow-[inset_0_-3px_0_#96763A] transition-all duration-300 hover:bg-bronze-400 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:transform-none"
               >
-                Request Consultation
+                Register for ICV
                 <ArrowRight size={16} strokeWidth={2.5} className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
+              </a>
+              <Link
+                to="/contact"
+                className="btn-press inline-flex items-center justify-center h-[52px] px-6 border-[1.5px] border-paper/50 text-paper font-display font-bold text-[13px] uppercase tracking-[0.06em] transition-colors hover:bg-paper/10 hover:border-paper"
+              >
+                Request Consultation
               </Link>
               <button
                 type="button"

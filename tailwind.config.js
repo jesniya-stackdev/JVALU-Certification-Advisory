@@ -3,6 +3,11 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
+      // Page content width. Was 1280px, which left big empty bands on wide
+      // monitors; now it grows with the screen up to 1680px.
+      maxWidth: {
+        '7xl': '1680px',
+      },
       colors: {
         ink: '#1A1F1E',
         paper: '#F7F5F0',
